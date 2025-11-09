@@ -1,0 +1,178 @@
+
+/* ============================================= */
+/*          1. ТЕМИЗАЦИЯ И ГЛОБАЛЬНЫЕ СТИЛИ       */
+/* ============================================= */
+
+:root {
+  --bg-color: #f0f2f5;
+  --text-color: #1c1e21;
+  --nav-bg-color: #ffffff;
+  --nav-text-color: #333;
+  --border-color: #ccc;
+  --button-bg-color: #e4e6eb;
+  --button-hover-bg-color: #d8dadf;
+  --overlay-color: rgba(0, 0, 0, 0.5);
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --accent-color: deepskyblue; 
+  --danger-color: red;
+}
+
+[data-theme='dark'] {
+  --bg-color: #1c1e21;
+  --text-color: #e4e6eb;
+  --nav-bg-color: #242526;
+  --nav-text-color: #e4e6eb;
+  --border-color: #444;
+  --button-bg-color: #3a3b3c;
+  --button-hover-bg-color: #525354;
+  --overlay-color: rgba(0, 0, 0, 0.6);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: sans-serif;
+}
+
+/* ============================================= */
+/*          2. СТИЛИ СТРАНИЦ И МАКЕТА             */
+/* ============================================= */
+
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+  background-image: url(../public/imagecement.jpg); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+#mainPhotoDisplay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vw;
+  height: 80vh;
+  max-width: 90%;
+  max-height: 90%;
+  background-color: #555;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  overflow: hidden;
+  border: 2px solid var(--border-color);
+  box-shadow: 0 0 15px var(--shadow-color);
+}
+
+#darkOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--overlay-color);
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+}
+
+.about-page {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 51px);
+  padding: 2rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+.about-page h1 { margin-bottom: 2rem; }
+.about-page p { max-width: 600px; font-size: 1.1rem; line-height: 1.7; }
+
+/* ============================================= */
+/*          3. СТИЛИ КОМПОНЕНТОВ                  */
+/* ============================================= */
+
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-shadow: 0 0 5px var(--shadow-color);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.image.active { border: 2px solid var(--accent-color); }
+
+.image .delete-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: var(--danger-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1000;
+  display: none;
+}
+
+.image.active .delete-btn { display: block; }
+
+#mainPhotoDisplay .module-background-image {
+  width: 80vw;
+  height: 80vh;
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+#createButton {
+  position: absolute;
+  top: 1.5rem;
+  right: 10rem; /* Подвинем, чтобы было место для кнопки темы */
+  z-index: 100;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+#createButton img {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+#createButton:hover { opacity: 0.8; }
+
+/* Стили для кнопки загрузки файла */
+#fileLoader {
+  /* Позиционирование */
+  position: absolute;
+  top: 1.5rem; 
+  left: 1.5rem; 
+  z-index: 100;
+
+  /* Стилизация под кнопку с использованием переменных темы */
+  padding: 5px;
+  border-radius: 5px;
+  background-color: var(--button-bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+}
