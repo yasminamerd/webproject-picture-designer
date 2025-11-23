@@ -1,6 +1,5 @@
-// src/features/ThemeSwitcher.tsx
 import { useState, useEffect } from 'react';
-import { Button } from '../shared/ui/Button'; // Предполагаем, что Button уже создан
+import { Button } from '../shared/ui/button/Button'; 
 
 export const ThemeSwitcher = () => {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');

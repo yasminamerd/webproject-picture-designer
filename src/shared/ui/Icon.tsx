@@ -1,9 +1,9 @@
 import React from 'react';
 
 interface IconProps {
-  // Мы будем передавать компонент иконки через пропс `Svg`
+  // 
   Svg: React.FC<React.SVGProps<SVGSVGElement>>;
-  size?: number; // Размер иконки
+  size?: number; 
   className?: string;
 }
 

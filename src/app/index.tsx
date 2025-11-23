@@ -9,7 +9,7 @@ if (container) {
   const root = ReactDOM.createRoot(container);
   root.render(
     <React.StrictMode>
-      <App /> { /*Просто рендерим App */}
+      <App /> { }
     </React.StrictMode>
   );
 }
