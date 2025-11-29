@@ -1,25 +1,26 @@
 {
   "compilerOptions": {
     // --- Основные настройки ---
-    "target": "ES6",                 // В какой стандарт JavaScript компилировать код
+    "target": "ES6", // В какой стандарт JavaScript компилировать код
     "lib": ["dom", "dom.iterable", "esnext"], // Какие встроенные типы доступны (DOM API, итераторы и т.д.)
-    "jsx": "react-jsx",              // Как обрабатывать JSX (современный стандарт)
-    "module": "esnext",              // Какую систему модулей использовать
+    "jsx": "react-jsx", // Как обрабатывать JSX (современный стандарт)
+    "module": "esnext", // Какую систему модулей использовать
 
     // --- Строгость и качество кода (самые важные опции!) ---
-    "strict": true,                  // Включает все строгие проверки типов. ОБЯЗАТЕЛЬНО!
-    "noImplicitAny": true,           // Запрещает неявный тип 'any'
-    "skipLibCheck": true,            // Не проверять типы в файлах библиотек (.d.ts) для ускорения сборки
+    "strict": true, // Включает все строгие проверки типов. ОБЯЗАТЕЛЬНО!
+    "noImplicitAny": true, // Запрещает неявный тип 'any'
+    "skipLibCheck": true, // Не проверять типы в файлах библиотек (.d.ts) для ускорения сборки
 
     // --- Совместимость с модулями ---
-    "moduleResolution": "node",      // Как искать модули (стандарт для Node.js)
-    "resolveJsonModule": true,       // Позволяет импортировать .json файлы
-    "esModuleInterop": true,         // Улучшает совместимость между CommonJS и ES модулями
+
+    "moduleResolution": "bundler", // стандарт для Webpack 5 + TS 5.0+
+    "resolveJsonModule": true, // Позволяет импортировать .json файлы
+    "esModuleInterop": true, // Улучшает совместимость между CommonJS и ES модулями
     "allowSyntheticDefaultImports": true, // Позволяет делать `import React from 'react'`
 
     // --- Дополнительно ---
-    "isolatedModules": true,         // Убеждается, что каждый файл можно компилировать отдельно
-    "noEmit": true                   // TypeScript только проверяет типы, а компиляцией в JS занимается Babel
+    "isolatedModules": true, // Убеждается, что каждый файл можно компилировать отдельно
+    "noEmit": true // TypeScript только проверяет типы, а компиляцией в JS занимается Babel
   },
   // Какие файлы включать в проект
   "include": ["src"]
