@@ -1,6 +1,5 @@
-// src/features/ThemeSwitcher.tsx
 import { useState, useEffect } from 'react';
-import { Button } from '../shared/ui/Button'; // Предполагаем, что Button уже создан
+import { Button } from '../shared/ui/button/Button';
 
 export const ThemeSwitcher = () => {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
@@ -11,17 +10,17 @@ export const ThemeSwitcher = () => {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme(currentTheme => (currentTheme === 'light' ? 'dark' : 'light'));
+    setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'));
   };
 
   return (
-    <Button 
-      onClick={toggleTheme} 
-      style={{ 
-        position: 'fixed', 
-        top: '1.5rem', 
-        right: '1.5rem', 
-        zIndex: 1000
+    <Button
+      onClick={toggleTheme}
+      style={{
+        position: 'fixed',
+        top: '1.5rem',
+        right: '1.5rem',
+        zIndex: 1000,
       }}
     >
       Сменить тему

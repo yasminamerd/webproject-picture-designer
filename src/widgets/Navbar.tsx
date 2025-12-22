@@ -1,4 +1,3 @@
-// src/widgets/Navbar.tsx
 import { Link } from 'react-router-dom';
 
 const navStyles: React.CSSProperties = {
@@ -17,8 +16,12 @@ const linkStyles: React.CSSProperties = {
 export const Navbar = () => {
   return (
     <nav style={navStyles}>
-      <Link to="/" style={linkStyles}>Редактор</Link>
-      <Link to="/about" style={linkStyles}>О проекте</Link>
+      <Link to="/" style={linkStyles}>
+        Редактор
+      </Link>
+      <Link to="/about" style={linkStyles}>
+        О проекте
+      </Link>
     </nav>
   );
 };

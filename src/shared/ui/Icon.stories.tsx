@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Icon } from './Icon';
-import { AddIcon } from '../assets/icons/AddIcon'; // Наша иконка, которую мы создали
+import { AddIcon } from '../assets/icons/AddIcon';
 
 const meta: Meta<typeof Icon> = {
   title: 'Shared/Icon',
@@ -27,6 +27,6 @@ export const Large: Story = {
 export const CustomColor: Story = {
   args: {
     Svg: AddIcon,
-    className: 'icon-blue', // Зададим цвет через CSS класс
+    className: 'icon-blue',
   },
 };

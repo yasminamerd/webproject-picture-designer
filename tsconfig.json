@@ -1,27 +1,20 @@
 {
   "compilerOptions": {
-    // --- Основные настройки ---
-    "target": "ES6", // В какой стандарт JavaScript компилировать код
-    "lib": ["dom", "dom.iterable", "esnext"], // Какие встроенные типы доступны (DOM API, итераторы и т.д.)
-    "jsx": "react-jsx", // Как обрабатывать JSX (современный стандарт)
-    "module": "esnext", // Какую систему модулей использовать
+    "target": "ES6",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "types": ["node", "jest", "@testing-library/jest-dom"],
+    "moduleResolution": "bundler",
 
-    // --- Строгость и качество кода (самые важные опции!) ---
-    "strict": true, // Включает все строгие проверки типов. ОБЯЗАТЕЛЬНО!
-    "noImplicitAny": true, // Запрещает неявный тип 'any'
-    "skipLibCheck": true, // Не проверять типы в файлах библиотек (.d.ts) для ускорения сборки
-
-    // --- Совместимость с модулями ---
-
-    "moduleResolution": "bundler", // стандарт для Webpack 5 + TS 5.0+
-    "resolveJsonModule": true, // Позволяет импортировать .json файлы
-    "esModuleInterop": true, // Улучшает совместимость между CommonJS и ES модулями
-    "allowSyntheticDefaultImports": true, // Позволяет делать `import React from 'react'`
-
-    // --- Дополнительно ---
-    "isolatedModules": true, // Убеждается, что каждый файл можно компилировать отдельно
-    "noEmit": true // TypeScript только проверяет типы, а компиляцией в JS занимается Babel
+    "strict": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "isolatedModules": true,
+    "noEmit": true
   },
-  // Какие файлы включать в проект
   "include": ["src"]
 }

@@ -9,29 +9,18 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 // Используем forwardRef, чтобы можно было передать ref на input извне, это хорошая практика
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ label, className, type, ...props }, ref) => {
-    // Особая логика для input type="file"
     if (type === 'file') {
       return (
         <label className={`input-file-label ${className || ''}`}>
           {label || 'Выбрать файл'}
-          <input
-            type="file"
-            ref={ref}
-            className="input-file-hidden"
-            {...props}
-          />
+          <input type="file" ref={ref} className="input-file-hidden" {...props} />
         </label>
       );
     }
 
     // Обычный input для текста, пароля и т.д.
-    return (
-      <input
-        type={type}
-        ref={ref}
-        className={`input ${className || ''}`}
-        {...props}
-      />
-    );
-  }
+    return <input type={type} ref={ref} className={`input ${className || ''}`} {...props} />;
+  },
 );
+
+Input.displayName = 'Input';
