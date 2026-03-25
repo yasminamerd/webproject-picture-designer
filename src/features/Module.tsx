@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import interact from 'interactjs';
 import type { InteractEvent } from '@interactjs/types';
+import { getContainBox } from '../shared/lib/photoContain';
 
 // --- ТИПЫ И ИНТЕРФЕЙСЫ ---
 
@@ -110,25 +111,19 @@ function Module({ data, mainImage, onUpdate, onDelete, onBringToFront }: ModuleP
     }
 
     const parentContainer = moduleRef.current.parentElement;
-    const containerRect = parentContainer.getBoundingClientRect();
+    const cw = parentContainer.clientWidth;
+    const ch = parentContainer.clientHeight;
 
     // Создаем временную картинку в памяти, чтобы узнать ее реальные пропорции.
     const tempImg = new Image();
     tempImg.src = mainImage;
     tempImg.onload = () => {
-      // Вычисляем реальные размеры и отступы фоновой картинки после применения 'background-size: contain'.
-      const imgRatio = tempImg.width / tempImg.height;
-      const containerRatio = containerRect.width / containerRect.height;
-      let bgImageWidth: number, bgImageHeight: number;
-      if (containerRatio > imgRatio) {
-        bgImageHeight = containerRect.height;
-        bgImageWidth = bgImageHeight * imgRatio;
-      } else {
-        bgImageWidth = containerRect.width;
-        bgImageHeight = bgImageWidth / imgRatio;
-      }
-      const bgImageOffsetX = (containerRect.width - bgImageWidth) / 2;
-      const bgImageOffsetY = (containerRect.height - bgImageHeight) / 2;
+      const {
+        offsetX: bgImageOffsetX,
+        offsetY: bgImageOffsetY,
+        bgW: bgImageWidth,
+        bgH: bgImageHeight,
+      } = getContainBox(cw, ch, tempImg.width, tempImg.height);
 
       // Устанавливаем вычисленные стили в состояние. React применит их к <img>.
       setInnerImgStyle({
@@ -163,6 +158,7 @@ function Module({ data, mainImage, onUpdate, onDelete, onBringToFront }: ModuleP
 
   return (
     <div
+      id={`editor-module-${data.id}`}
       ref={moduleRef}
       className="image"
       style={{

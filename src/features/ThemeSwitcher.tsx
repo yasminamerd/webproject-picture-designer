@@ -13,16 +13,9 @@ export const ThemeSwitcher = () => {
     setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'));
   };
 
+  // Кнопка встраивается в навбар (см. Navbar), без fixed — иначе перекрывала «Войти» справа.
   return (
-    <Button
-      onClick={toggleTheme}
-      style={{
-        position: 'fixed',
-        top: '1.5rem',
-        right: '1.5rem',
-        zIndex: 1000,
-      }}
-    >
+    <Button type="button" onClick={toggleTheme}>
       Сменить тему
     </Button>
   );

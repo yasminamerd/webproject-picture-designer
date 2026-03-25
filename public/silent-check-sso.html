@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>silent-check-sso</title>
+  </head>
+  <body>
+    <!--
+      Нужен для режима check-sso в keycloak adapter.
+      Keycloak делает iframe на этот файл и проверяет сессию без редиректа.
+    -->
+    <script>
+      parent.postMessage(location.href, location.origin);
+    </script>
+  </body>
+</html>
+

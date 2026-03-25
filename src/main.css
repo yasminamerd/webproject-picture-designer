@@ -1,4 +1,3 @@
-
 /* ============================================= */
 /*          1. ТЕМИЗАЦИЯ И ГЛОБАЛЬНЫЕ СТИЛИ       */
 /* ============================================= */
@@ -13,7 +12,7 @@
   --button-hover-bg-color: #d8dadf;
   --overlay-color: rgba(0, 0, 0, 0.5);
   --shadow-color: rgba(0, 0, 0, 0.4);
-  --accent-color: deepskyblue; 
+  --accent-color: deepskyblue;
   --danger-color: red;
 }
 
@@ -48,21 +47,30 @@ body {
   width: 100vw;
   height: 100vh;
   box-sizing: border-box;
-  background-image: url(../public/imagecement.jpg); 
+  background-image: url(../public/imagecement.jpg);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
 }
 
-#mainPhotoDisplay {
+/* Центрируем полотно через flex, без transform — иначе dom-to-image с transform:none ломает снимок. */
+.editor-canvas-wrap {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#mainPhotoDisplay {
+  position: relative;
   width: 80vw;
   height: 80vh;
   max-width: 90%;
   max-height: 90%;
+  pointer-events: auto;
   background-color: #555;
   background-size: contain;
   background-repeat: no-repeat;
@@ -96,8 +104,14 @@ body {
   box-sizing: border-box;
   text-align: center;
 }
-.about-page h1 { margin-bottom: 2rem; }
-.about-page p { max-width: 600px; font-size: 1.1rem; line-height: 1.7; }
+.about-page h1 {
+  margin-bottom: 2rem;
+}
+.about-page p {
+  max-width: 600px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
 
 /* ============================================= */
 /*          3. СТИЛИ КОМПОНЕНТОВ                  */
@@ -115,7 +129,9 @@ body {
   transition: border-color 0.2s;
 }
 
-.image.active { border: 2px solid var(--accent-color); }
+.image.active {
+  border: 2px solid var(--accent-color);
+}
 
 .image .delete-btn {
   position: absolute;
@@ -134,7 +150,29 @@ body {
   display: none;
 }
 
-.image.active .delete-btn { display: block; }
+.image.active .delete-btn {
+  display: block;
+}
+
+/* На время экспорта PNG — полотно без рамки/тени (совпадает с padding-box и clientWidth). */
+body.editor-exporting #mainPhotoDisplay {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+/* Без декора модулей и кнопки удаления (filter в dom-to-image дублирует для delete-btn). */
+body.editor-exporting .image,
+body.editor-exporting .image.active {
+  border-color: transparent !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+  outline: none;
+  filter: none;
+}
+body.editor-exporting .image .delete-btn {
+  display: none !important;
+}
 
 #mainPhotoDisplay .module-background-image {
   width: 80vw;
@@ -154,19 +192,25 @@ body {
   padding: 0;
   cursor: pointer;
 }
-#createButton img {
+#createButton img,
+#createButton svg {
   width: 40px;
   height: 40px;
   display: block;
 }
-#createButton:hover { opacity: 0.8; }
+#createButton svg {
+  color: var(--accent-color);
+}
+#createButton:hover {
+  opacity: 0.8;
+}
 
 /* Стили для кнопки загрузки файла */
 #fileLoader {
   /* Позиционирование */
   position: absolute;
-  top: 1.5rem; 
-  left: 1.5rem; 
+  top: 1.5rem;
+  left: 1.5rem;
   z-index: 100;
 
   /* Стилизация под кнопку с использованием переменных темы */
@@ -175,4 +219,66 @@ body {
   background-color: var(--button-bg-color);
   border: 1px solid var(--border-color);
   color: var(--text-color);
+}
+
+/* Панель списка композиций (GET /api/compositions) на странице редактора */
+.editor-saved-panel {
+  position: absolute;
+  top: 5rem;
+  left: 1rem;
+  z-index: 99;
+  max-width: 280px;
+  max-height: 40vh;
+  overflow-y: auto;
+  padding: 0.75rem;
+  background: var(--nav-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px var(--shadow-color);
+  color: var(--text-color);
+}
+.editor-saved-panel h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.95rem;
+}
+.editor-saved-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.editor-saved-panel li {
+  cursor: pointer;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.editor-saved-panel li:hover {
+  color: var(--accent-color);
+}
+.editor-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--overlay-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.editor-preview-overlay img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 2px solid var(--border-color);
+}
+.editor-preview-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  background: var(--button-bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  border-radius: 6px;
 }

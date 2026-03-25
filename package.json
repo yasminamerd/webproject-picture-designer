@@ -8,6 +8,7 @@
     "build": "webpack --mode production",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "verify:smoke": "powershell -ExecutionPolicy Bypass -File ./scripts/smoke-api.ps1",
     "test": "jest",
     "prepare": "husky"
   },
@@ -15,7 +16,10 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "dom-to-image": "^2.6.0",
+    "html2canvas": "^1.4.1",
     "interactjs": "^1.10.27",
+    "keycloak-js": "^25.0.6",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.22.3"
@@ -40,6 +44,7 @@
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.4.2",
     "@testing-library/react": "^14.2.1",
+    "@types/dom-to-image": "^2.6.7",
     "@types/jest": "^29.5.12",
     "@types/node": "^20.11.24",
     "@types/react": "^18.2.61",

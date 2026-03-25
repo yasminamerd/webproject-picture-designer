@@ -1,0 +1,77 @@
+services:
+  postgres:
+    # Postgres в docker нужен для выполнения пункта “БД + миграции”.
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+      POSTGRES_DB: ${POSTGRES_DB:-app}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      # Бэкенд стартует только после готовности БД.
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  keycloak:
+    # Keycloak (IAM) — вариант из ТЗ: “развернуть IAM в docker и проверять auth на бекенде”.
+    image: quay.io/keycloak/keycloak:25.0
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
+    ports:
+      - "${KEYCLOAK_PORT:-8081}:8080"
+    volumes:
+      # Автоимпорт realm/клиента, чтобы стенд поднимался без ручной настройки.
+      - ./infra/keycloak/realm-picture-designer.json:/opt/keycloak/data/import/realm-picture-designer.json:ro
+    healthcheck:
+      # В Keycloak 25 на :8080 нет /health/ready (404); корень отдаёт 302 на /admin — этого достаточно для готовности.
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080; echo -e 'GET / HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3; cat <&3 | grep -q '302'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    # Go REST API. Миграции включены для удобства демо.
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      API_ADDR: ${API_ADDR:-:8080}
+      DATABASE_URL: ${DATABASE_URL:-postgres://app:app@postgres:5432/app?sslmode=disable}
+      KEYCLOAK_ISSUER_URL: ${KEYCLOAK_ISSUER_URL:-http://keycloak:8080/realms/picture-designer}
+      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:-picture-designer-frontend}
+      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-http://localhost:3000}
+      UPLOADS_DIR: ${UPLOADS_DIR:-/data/uploads}
+      RUN_MIGRATIONS: "1"
+      MIGRATIONS_DIR: /app/migrations
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    volumes:
+      # Bind mount: файлы композиций на диске хоста (папка ./uploads в корне репозитория).
+      - ./uploads:/data/uploads
+
+  frontend:
+    # React: production-сборка (webpack) + nginx; прокси /api и /uploads → backend (как devServer).
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+

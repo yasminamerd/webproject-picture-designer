@@ -1,5 +1,6 @@
 node_modules
 dist
 build
+uploads
 *.log
 .DS_Store
